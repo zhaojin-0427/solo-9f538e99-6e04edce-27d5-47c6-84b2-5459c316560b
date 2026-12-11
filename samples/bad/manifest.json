@@ -1,0 +1,126 @@
+{
+  "format": "HSPK/1",
+  "generatedAt": "2026-12-11T00:27:57.058Z",
+  "note": "Each file must be rejected with HTTP 422 and the listed code when uploaded to PUT /api/snapshots/{name}.",
+  "cases": [
+    {
+      "file": "bad/bad-magic.hsp",
+      "expect_status": 422,
+      "expect_code": "BAD_MAGIC",
+      "note": "first 8 bytes are not the HSPK magic",
+      "bytes": 49
+    },
+    {
+      "file": "bad/bad-short-header.hsp",
+      "expect_status": 422,
+      "expect_code": "TRUNCATED",
+      "note": "only 10 header bytes present",
+      "bytes": 10
+    },
+    {
+      "file": "bad/bad-truncated.hsp",
+      "expect_status": 422,
+      "expect_code": "TRUNCATED",
+      "note": "file cut before declared end + checksum",
+      "bytes": 24
+    },
+    {
+      "file": "bad/bad-trailing.hsp",
+      "expect_status": 422,
+      "expect_code": "TRAILING_BYTES",
+      "note": "four extra bytes after the CRC",
+      "bytes": 53
+    },
+    {
+      "file": "bad/bad-checksum.hsp",
+      "expect_status": 422,
+      "expect_code": "CHECKSUM_MISMATCH",
+      "note": "body byte flipped without recomputing CRC",
+      "bytes": 49
+    },
+    {
+      "file": "bad/bad-utf8.hsp",
+      "expect_status": 422,
+      "expect_code": "BAD_UTF8",
+      "note": "root name contains 0xff 0xfe",
+      "bytes": 45
+    },
+    {
+      "file": "bad/bad-empty-root-name.hsp",
+      "expect_status": 422,
+      "expect_code": "EMPTY_ROOT_NAME",
+      "note": "root name length zero",
+      "bytes": 43
+    },
+    {
+      "file": "bad/bad-duplicate-root-name.hsp",
+      "expect_status": 422,
+      "expect_code": "DUPLICATE_ROOT_NAME",
+      "note": "two roots share the name \"dup\"",
+      "bytes": 55
+    },
+    {
+      "file": "bad/bad-duplicate-id.hsp",
+      "expect_status": 422,
+      "expect_code": "DUPLICATE_ID",
+      "note": "object id 1 appears twice",
+      "bytes": 46
+    },
+    {
+      "file": "bad/bad-dangling-edge.hsp",
+      "expect_status": 422,
+      "expect_code": "DANGLING_EDGE",
+      "note": "edge references missing object 999",
+      "bytes": 47
+    },
+    {
+      "file": "bad/bad-dangling-root.hsp",
+      "expect_status": 422,
+      "expect_code": "DANGLING_ROOT",
+      "note": "root targets missing object 777",
+      "bytes": 45
+    },
+    {
+      "file": "bad/bad-bad-flags.hsp",
+      "expect_status": 422,
+      "expect_code": "BAD_FLAGS",
+      "note": "flags byte 0x02 uses a reserved bit with valid CRC",
+      "bytes": 44
+    },
+    {
+      "file": "bad/bad-oob-section.hsp",
+      "expect_status": 422,
+      "expect_code": "OUT_OF_BOUNDS",
+      "note": "section payload_len=100 exceeds body",
+      "bytes": 34
+    },
+    {
+      "file": "bad/bad-varint.hsp",
+      "expect_status": 422,
+      "expect_code": "BAD_VARINT",
+      "note": "object id varint overflows u64",
+      "bytes": 52
+    },
+    {
+      "file": "bad/bad-decompress-bomb.hsp",
+      "expect_status": 422,
+      "expect_code": "DECOMPRESSION_LIMIT",
+      "note": "compressed payload expands to 40 MiB (> 32 MiB cap)",
+      "bytes": 40806
+    },
+    {
+      "file": "bad/bad-empty-file.hsp",
+      "expect_status": 422,
+      "expect_code": "EMPTY_BODY",
+      "note": "zero-length upload",
+      "bytes": 0
+    },
+    {
+      "file": "bad/bad-garbage.hsp",
+      "expect_status": 422,
+      "expect_code": "BAD_MAGIC",
+      "note": "random bytes",
+      "bytes": 128
+    }
+  ]
+}

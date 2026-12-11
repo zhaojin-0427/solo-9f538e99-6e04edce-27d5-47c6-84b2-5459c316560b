@@ -1,0 +1,34 @@
+services:
+  heap-snapshot:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    image: heap-snapshot-service:1.0.0
+    container_name: heap-snapshot
+    restart: unless-stopped
+    ports:
+      - "8080:8080"
+    environment:
+      HOST: "0.0.0.0"
+      PORT: "8080"
+      HSP_DATA_DIR: "/data"
+      # Hard application-level volume accounting cap: 16 MiB of packages.
+      HSP_VOLUME_LIMIT_BYTES: "16777216"
+      # Decompression bomb guard: 32 MiB max expanded body.
+      HSP_MAX_DECOMPRESSED_BYTES: "33554432"
+      # Keep V8 heap modest so total resident memory stays under the cgroup.
+      NODE_OPTIONS: "--max-old-space-size=48"
+    volumes:
+      - hsp-data:/data
+    # Resource budgets from the task: resident memory <= 96 MiB.
+    mem_limit: 96m
+    memswap_limit: 96m
+    logging:
+      driver: json-file
+      options:
+        max-size: "2m"
+        max-file: "3"
+
+volumes:
+  hsp-data:
+    name: heap-snapshot-data

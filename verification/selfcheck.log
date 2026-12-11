@@ -1,0 +1,238 @@
+
+=== 0. Deliverables and tooling ===
+  PASS  deliverable exists: README.md
+  PASS  deliverable exists: docs/API.md
+  PASS  deliverable exists: docs/FORMAT.md
+  PASS  deliverable exists: Dockerfile
+  PASS  deliverable exists: docker-compose.yml
+  PASS  deliverable exists: .dockerignore
+  PASS  deliverable exists: src/server.js
+  PASS  deliverable exists: src/hsp/format.js
+  PASS  deliverable exists: src/hsp/graph.js
+  PASS  deliverable exists: scripts/gen-samples.mjs
+  PASS  deliverable exists: scripts/run-selfcheck.sh
+  PASS  deliverable exists: samples/bad/manifest.json
+  PASS  deliverable exists: samples/good/big-150k.hsp
+  PASS  deliverable exists: samples/good/share-sub-1000.hsp
+  PASS  big sample <= 4 MiB
+  PASS  1000-object subpackage <= 128 KiB
+  PASS  hspack inspect reports 150000 objects
+  PASS  hspack encode/decode round trip
+
+=== 1. Start isolated servers ===
+  PASS  main health 200 with pid
+  PASS  fresh main DB has zero snapshots
+  PASS  empty server has zero snapshots
+
+=== 2. Load shipped good samples ===
+  PASS  load big (samples/good/big-150k.hsp) -> 200
+  PASS  big stats
+  PASS  load bigz (samples/good/big-150k.zlib.hsp) -> 200
+  PASS  bigz stats
+  PASS  load tiny (samples/good/tiny-cycle.hsp) -> 200
+  PASS  tiny stats
+  PASS  load share (samples/good/multi-share.hsp) -> 200
+  PASS  share stats
+  PASS  load ring (samples/good/isolated-ring.hsp) -> 200
+  PASS  ring stats
+
+=== 3. Bad package matrix -> 422 with reason, state untouched ===
+  PASS  bad bad-magic.hsp -> 422 BAD_MAGIC
+  PASS    state stable after bad-magic.hsp
+  PASS  bad bad-short-header.hsp -> 422 TRUNCATED
+  PASS    state stable after bad-short-header.hsp
+  PASS  bad bad-truncated.hsp -> 422 TRUNCATED
+  PASS    state stable after bad-truncated.hsp
+  PASS  bad bad-trailing.hsp -> 422 TRAILING_BYTES
+  PASS    state stable after bad-trailing.hsp
+  PASS  bad bad-checksum.hsp -> 422 CHECKSUM_MISMATCH
+  PASS    state stable after bad-checksum.hsp
+  PASS  bad bad-utf8.hsp -> 422 BAD_UTF8
+  PASS    state stable after bad-utf8.hsp
+  PASS  bad bad-empty-root-name.hsp -> 422 EMPTY_ROOT_NAME
+  PASS    state stable after bad-empty-root-name.hsp
+  PASS  bad bad-duplicate-root-name.hsp -> 422 DUPLICATE_ROOT_NAME
+  PASS    state stable after bad-duplicate-root-name.hsp
+  PASS  bad bad-duplicate-id.hsp -> 422 DUPLICATE_ID
+  PASS    state stable after bad-duplicate-id.hsp
+  PASS  bad bad-dangling-edge.hsp -> 422 DANGLING_EDGE
+  PASS    state stable after bad-dangling-edge.hsp
+  PASS  bad bad-dangling-root.hsp -> 422 DANGLING_ROOT
+  PASS    state stable after bad-dangling-root.hsp
+  PASS  bad bad-bad-flags.hsp -> 422 BAD_FLAGS
+  PASS    state stable after bad-bad-flags.hsp
+  PASS  bad bad-oob-section.hsp -> 422 OUT_OF_BOUNDS
+  PASS    state stable after bad-oob-section.hsp
+  PASS  bad bad-varint.hsp -> 422 BAD_VARINT
+  PASS    state stable after bad-varint.hsp
+  PASS  bad bad-decompress-bomb.hsp -> 422 DECOMPRESSION_LIMIT
+  PASS    state stable after bad-decompress-bomb.hsp
+  PASS  bad bad-empty-file.hsp -> 422 EMPTY_BODY
+  PASS    state stable after bad-empty-file.hsp
+  PASS  bad bad-garbage.hsp -> 422 BAD_MAGIC
+  PASS    state stable after bad-garbage.hsp
+
+=== 4. Bad parameters and unknown resources ===
+  PASS  GET /api/snapshots/big/objects/abc -> 422 BAD_PARAM
+  PASS  GET /api/snapshots/big/objects/0 -> 422 BAD_PARAM
+  PASS  GET /api/snapshots/big/objects/-7 -> 422 BAD_PARAM
+  PASS  GET /api/snapshots/big/objects?format=xml -> 422 BAD_PARAM
+  PASS  GET /api/snapshots/nope -> 404 SNAPSHOT_NOT_FOUND
+  PASS  GET /api/snapshots/big/objects/999999 -> 404 OBJECT_NOT_FOUND
+  PASS  GET /api/snapshots/big/export?root=ghost -> 422 UNKNOWN_ROOT
+  PASS  GET /api/snapshots/big/export?root= -> 422 EMPTY_ROOT_NAME
+  PASS  GET /api/does-not-exist -> 404 NOT_FOUND
+  PASS  PUT /api/snapshots/ without name -> 422 EMPTY_NAME
+  PASS  raw garbage upload -> 422 BAD_MAGIC
+  PASS  PID unchanged after garbage
+  PASS  path-style root export -> 200 HSPK
+
+=== 5. Big sample: streaming order and analytic retained values ===
+  PASS  alive NDJSON has 101001 lines
+  PASS  alive stream is sorted retained desc / id asc
+  PASS  top alive item is id 1 with suffix retained
+  PASS  format=json returns same count/order
+  PASS  include_unreachable stream has 150000 lines
+  PASS  all stream sorted
+  PASS  unreachable isolated ring sits at tail by id
+  PASS  A-cycle retained(id=1) = suffix sum 4900065
+  PASS  A-cycle retained(id=2) = suffix sum 4900026
+  PASS  A-cycle retained(id=3) = suffix sum 4899956
+  PASS  A-cycle retained(id=50000) = suffix sum 2450037
+  PASS  A-cycle retained(id=99999) = suffix sum 133
+  PASS  A-cycle retained(id=100000) = suffix sum 82
+  PASS  B-share retained(id=100003) = 48992
+  PASS  B-share retained(id=100004) = 48914
+  PASS  B-share retained(id=101001) = 73
+  PASS  B-share retained(id=100001) = 16
+  PASS  B-share retained(id=100002) = 47
+  PASS  isolated ring id=101002 unreachable retained 0
+  PASS  isolated ring id=120000 unreachable retained 0
+  PASS  isolated ring id=150000 unreachable retained 0
+  PASS  roots endpoint reachable counts
+  PASS  compressed big stream identical to uncompressed
+
+=== 6. Export fidelity and root subpackages ===
+  PASS  full export byte-identical to uploaded package
+  PASS  export content-disposition present
+  PASS  share-a subpackage <= 128 KiB
+  PASS  share-a export byte-identical to shipped share-sub-1000.hsp
+  PASS  share-a subpackage has exactly 1000 objects / 1 root
+  PASS  main-cycle subpackage has 100000 objects
+  PASS  empty server loads share-sub-1000
+  PASS  sub1000 stream matches brute-force oracle (empty DB)
+  PASS  sub1000 every single query matches oracle
+
+=== 7. Randomized graphs vs independent brute-force oracle ===
+  PASS  random 0 list matches brute oracle (N=25, alive=21)
+  PASS  random 1 list matches brute oracle (N=13, alive=5)
+  PASS  random 2 list matches brute oracle (N=8, alive=2)
+  PASS  random 3 list matches brute oracle (N=36, alive=21)
+  PASS  random 4 list matches brute oracle (N=20, alive=3)
+  PASS  random 5 list matches brute oracle (N=44, alive=42)
+  PASS  random 6 list matches brute oracle (N=44, alive=40)
+  PASS  random 7 list matches brute oracle (N=20, alive=2)
+  PASS  random 8 list matches brute oracle (N=13, alive=1)
+  PASS  random 9 list matches brute oracle (N=37, alive=35)
+  PASS  random 10 list matches brute oracle (N=8, alive=5)
+  PASS  random 11 list matches brute oracle (N=9, alive=8)
+  PASS  random 12 list matches brute oracle (N=17, alive=16)
+  PASS  random 13 list matches brute oracle (N=14, alive=7)
+  PASS  random 14 list matches brute oracle (N=6, alive=4)
+  PASS  random 15 list matches brute oracle (N=33, alive=1)
+  PASS  random 16 list matches brute oracle (N=26, alive=3)
+  PASS  random 17 list matches brute oracle (N=5, alive=2)
+  PASS  random 18 list matches brute oracle (N=17, alive=2)
+  PASS  random 19 list matches brute oracle (N=26, alive=12)
+  PASS  random 20 list matches brute oracle (N=4, alive=4)
+  PASS  random 21 list matches brute oracle (N=9, alive=7)
+  PASS  random 22 list matches brute oracle (N=35, alive=2)
+  PASS  random 23 list matches brute oracle (N=31, alive=26)
+  PASS  random 24 list matches brute oracle (N=60, alive=5)
+  PASS  random 25 list matches brute oracle (N=5, alive=5)
+  PASS  random 26 list matches brute oracle (N=10, alive=1)
+  PASS  random 27 list matches brute oracle (N=45, alive=25)
+  PASS  random 28 list matches brute oracle (N=4, alive=4)
+  PASS  random 29 list matches brute oracle (N=36, alive=30)
+  PASS  random 30 list matches brute oracle (N=28, alive=1)
+  PASS  random 31 list matches brute oracle (N=56, alive=1)
+  PASS  random 32 list matches brute oracle (N=45, alive=42)
+  PASS  random 33 list matches brute oracle (N=44, alive=6)
+  PASS  random 34 list matches brute oracle (N=3, alive=3)
+  PASS  random 35 list matches brute oracle (N=34, alive=14)
+  PASS  random 36 list matches brute oracle (N=42, alive=8)
+  PASS  random 37 list matches brute oracle (N=17, alive=16)
+  PASS  random 38 list matches brute oracle (N=54, alive=43)
+  PASS  random 39 list matches brute oracle (N=32, alive=22)
+  PASS  all randomized oracle cases pass
+  PASS  cleanup: deleted all 40 random snapshots from main
+  PASS  cleanup: deleted all 40 exported sub snapshots from empty
+  info  stress VmRSS main=122348 kB empty=69220 kB (two 150k graphs + churn)
+  PASS  stress servers report RSS
+  PASS  main volume directory <= 16 MiB
+  PASS  empty volume directory <= 16 MiB
+
+=== 8. Paused stream pins the old version across overwrite/bad/delete ===
+  PASS  pause setup: old list captured
+  PASS  pause stream headers 200 + count header
+  PASS  pause: received first chunk then hold reader
+  PASS  during pause: overwrite big -> 200
+  PASS  new query reads new state (2 objects)
+  PASS  new stream reads new state order [id1 retained300, id2 retained200]
+  PASS  during pause: bad upload -> 422 BAD_MAGIC
+  PASS  after bad upload state is still v2
+  PASS  during pause: delete big -> 200
+  PASS  new query after delete -> 404
+  PASS  paused connection continues emitting the OLD 101001-line version
+  PASS  resumed old stream leads with old top id=1 retained=4900065
+  PASS  resumed old stream keeps old id=2 size/retained (not the v2 overwrite)
+  PASS  resumed old stream still has old merge node id=100003 retained=48992
+
+=== 9. Persistence across process restart ===
+  PASS  re-upload big after pause/delete
+  PASS  upload keep-tiny marker
+[server:main] exited code=0 signal=null
+  PASS  restarted server healthy with new pid
+  PASS  all snapshots survived restart (original volume)
+  PASS  big export hash identical after restart
+  PASS  big graph recomputed after restart (101001 alive)
+  PASS  marker query after restart retained=4242
+  PASS  tiny-cycle retained(1)=210 after restart
+  PASS  post-restart big stream count
+  info  restarted stress server VmRSS=120920 kB (loads big+bigz and 4 small fixtures)
+  PASS  restarted stress server reports RSS
+  PASS  main volume still <= 16 MiB after restart
+
+=== 10. Compose / packaging artifacts ===
+  PASS  compose declares 96m memory limit
+  PASS  compose declares 16MiB volume quota env
+  PASS  compose maps port 8080
+  PASS  compose uses a named volume for /data
+  PASS  Dockerfile runs node src/server.js with no external deps
+  PASS  Dockerfile declares HEALTHCHECK
+  PASS  API doc documents 422/404 and stream semantics
+  PASS  FORMAT doc documents magic and CRC
+
+=== 11. Resource budget: canonical single 150k server (96 MiB RSS / 16 MiB volume) ===
+  PASS  resource server loads the 150k sample
+  PASS  resource server alive stream 101001
+  PASS  resource server all stream 150000
+  PASS  resource server root exports succeed
+  info  canonical warm /proc mem={"rss":103556,"hwm":103556,"anon":53684,"file":49872} (anonymous budget 98304 kB)
+  PASS  canonical 150k server anonymous resident <= 96 MiB after warm traffic
+  PASS  canonical 150k server total VmRSS stays in the host-proxy range (<= 128 MiB)
+  PASS  canonical resource volume <= 16 MiB
+[server:resource] exited code=0 signal=null
+  PASS  resource server restarted with big auto-loaded
+  PASS  resource restart stream intact
+  info  canonical restart /proc mem={"rss":95840,"hwm":95840,"anon":45740,"file":50100}
+  PASS  canonical 150k server anonymous resident <= 96 MiB after restart
+  PASS  canonical restart VmRSS host-proxy <= 128 MiB
+
+=== Cleanup ===
+[server:empty] exited code=0 signal=null
+[server:main-restart] exited code=0 signal=null
+[server:resource-restart] exited code=0 signal=null
+
+SELFCHECK RESULT: PASS — 200 checks, 0 failure(s), 17947 ms
+report: /tmp/solo-check.LsnYUwUw/report.json

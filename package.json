@@ -1,0 +1,18 @@
+{
+  "name": "heap-snapshot-service",
+  "version": "1.0.0",
+  "description": "Heap snapshot binary package service: load/export/overwrite/delete HSPK packages, root reachability and deletion-retained bytes with streaming lists.",
+  "type": "module",
+  "main": "src/server.js",
+  "scripts": {
+    "start": "node src/server.js",
+    "gen-samples": "node scripts/gen-samples.mjs",
+    "selfcheck": "bash scripts/run-selfcheck.sh",
+    "selfcheck:node": "node scripts/selfcheck.mjs"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "license": "MIT",
+  "private": true
+}

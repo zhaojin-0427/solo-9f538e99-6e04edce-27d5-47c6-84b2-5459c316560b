@@ -1,0 +1,12 @@
+node_modules
+npm-debug.log
+.git
+.gitignore
+data
+verification
+samples
+scripts
+docs
+*.log
+tmp
+.tmp

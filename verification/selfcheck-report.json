@@ -1,0 +1,1088 @@
+{
+  "startedAt": "2026-12-11T00:44:17.161Z",
+  "out": "/tmp/solo-check.LsnYUwUw",
+  "node": "v22.23.4",
+  "platform": "linux",
+  "checks": [
+    {
+      "name": "deliverable exists: README.md",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "deliverable exists: docs/API.md",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "deliverable exists: docs/FORMAT.md",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "deliverable exists: Dockerfile",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "deliverable exists: docker-compose.yml",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "deliverable exists: .dockerignore",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "deliverable exists: src/server.js",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "deliverable exists: src/hsp/format.js",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "deliverable exists: src/hsp/graph.js",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "deliverable exists: scripts/gen-samples.mjs",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "deliverable exists: scripts/run-selfcheck.sh",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "deliverable exists: samples/bad/manifest.json",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "deliverable exists: samples/good/big-150k.hsp",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "deliverable exists: samples/good/share-sub-1000.hsp",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "big sample <= 4 MiB",
+      "ok": true,
+      "detail": "1450567 bytes"
+    },
+    {
+      "name": "1000-object subpackage <= 128 KiB",
+      "ok": true,
+      "detail": "10053 bytes"
+    },
+    {
+      "name": "hspack inspect reports 150000 objects",
+      "ok": true,
+      "detail": "file: /workspace/samples/good/big-150k.hsp (1450567 bytes) | roots: 3 |   - main-cycle [global] -> 1 |   - share-a [global] -> 100001"
+    },
+    {
+      "name": "hspack encode/decode round trip",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "main health 200 with pid",
+      "ok": true,
+      "detail": "{\"ok\":true,\"service\":\"heap-snapshot\",\"format\":\"HSPK/1\",\"pid\":1433,\"node\":\"v22.23.4\",\"uptime_s\":0,\"snapshots\":0,\"volume\":{\"data_dir\":\"/tmp/solo-check.LsnYUwUw/data-main\",\"used_bytes\":0,\"limit_bytes\":16777216,\"snapshot_count\":0},\"memory\":{\"rss_bytes\":59990016,\"heap_used_bytes\":7696320,\"heap_total_bytes\":11640832,\"external_bytes\":3715727,\"array_buffers_bytes\":69418}}"
+    },
+    {
+      "name": "fresh main DB has zero snapshots",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "empty server has zero snapshots",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "load big (samples/good/big-150k.hsp) -> 200",
+      "ok": true,
+      "detail": "status=200 {\"ok\":true,\"replaced\":false,\"name\":\"big\",\"bytes\":1450567,\"package_bytes\":1450567,\"loaded_at\":\"2026-12-11T00:44:18.505Z\",\"objects\":150000,\"edges\":149999,\"roots\":3,\"alive_objects\":101001,\"unreachable_ob"
+    },
+    {
+      "name": "big stats",
+      "ok": true,
+      "detail": "{\"o\":150000,\"a\":101001,\"u\":48999,\"e\":149999,\"r\":3}"
+    },
+    {
+      "name": "load bigz (samples/good/big-150k.zlib.hsp) -> 200",
+      "ok": true,
+      "detail": "status=200 {\"ok\":true,\"replaced\":false,\"name\":\"bigz\",\"bytes\":707432,\"package_bytes\":707432,\"loaded_at\":\"2026-12-11T00:44:18.821Z\",\"objects\":150000,\"edges\":149999,\"roots\":3,\"alive_objects\":101001,\"unreachable_obj"
+    },
+    {
+      "name": "bigz stats",
+      "ok": true,
+      "detail": "{\"o\":150000,\"a\":101001,\"u\":48999,\"e\":149999,\"r\":3}"
+    },
+    {
+      "name": "load tiny (samples/good/tiny-cycle.hsp) -> 200",
+      "ok": true,
+      "detail": "status=200 {\"ok\":true,\"replaced\":false,\"name\":\"tiny\",\"bytes\":74,\"package_bytes\":74,\"loaded_at\":\"2026-12-11T00:44:18.829Z\",\"objects\":6,\"edges\":6,\"roots\":1,\"alive_objects\":6,\"unreachable_objects\":0,\"total_bytes\":2"
+    },
+    {
+      "name": "tiny stats",
+      "ok": true,
+      "detail": "{\"o\":6,\"a\":6,\"u\":0,\"e\":6,\"r\":1}"
+    },
+    {
+      "name": "load share (samples/good/multi-share.hsp) -> 200",
+      "ok": true,
+      "detail": "status=200 {\"ok\":true,\"replaced\":false,\"name\":\"share\",\"bytes\":77,\"package_bytes\":77,\"loaded_at\":\"2026-12-11T00:44:18.833Z\",\"objects\":5,\"edges\":5,\"roots\":2,\"alive_objects\":5,\"unreachable_objects\":0,\"total_bytes\":"
+    },
+    {
+      "name": "share stats",
+      "ok": true,
+      "detail": "{\"o\":5,\"a\":5,\"u\":0,\"e\":5,\"r\":2}"
+    },
+    {
+      "name": "load ring (samples/good/isolated-ring.hsp) -> 200",
+      "ok": true,
+      "detail": "status=200 {\"ok\":true,\"replaced\":false,\"name\":\"ring\",\"bytes\":86,\"package_bytes\":86,\"loaded_at\":\"2026-12-11T00:44:18.837Z\",\"objects\":9,\"edges\":8,\"roots\":1,\"alive_objects\":1,\"unreachable_objects\":8,\"total_bytes\":8"
+    },
+    {
+      "name": "ring stats",
+      "ok": true,
+      "detail": "{\"o\":9,\"a\":1,\"u\":8,\"e\":8,\"r\":1}"
+    },
+    {
+      "name": "bad bad-magic.hsp -> 422 BAD_MAGIC",
+      "ok": true,
+      "detail": "got 422 code=BAD_MAGIC reason=bad magic: expected HSPK-V1 package signature"
+    },
+    {
+      "name": "  state stable after bad-magic.hsp",
+      "ok": true,
+      "detail": "pid 1433 vs 1433; names=big,bigz,ring,share,tiny"
+    },
+    {
+      "name": "bad bad-short-header.hsp -> 422 TRUNCATED",
+      "ok": true,
+      "detail": "got 422 code=TRUNCATED reason=file is 10 byte(s), header needs 24"
+    },
+    {
+      "name": "  state stable after bad-short-header.hsp",
+      "ok": true,
+      "detail": "pid 1433 vs 1433; names=big,bigz,ring,share,tiny"
+    },
+    {
+      "name": "bad bad-truncated.hsp -> 422 TRUNCATED",
+      "ok": true,
+      "detail": "got 422 code=TRUNCATED reason=file truncated: have 24 bytes, need 49"
+    },
+    {
+      "name": "  state stable after bad-truncated.hsp",
+      "ok": true,
+      "detail": "pid 1433 vs 1433; names=big,bigz,ring,share,tiny"
+    },
+    {
+      "name": "bad bad-trailing.hsp -> 422 TRAILING_BYTES",
+      "ok": true,
+      "detail": "got 422 code=TRAILING_BYTES reason=file has 4 trailing byte(s) after checksum"
+    },
+    {
+      "name": "  state stable after bad-trailing.hsp",
+      "ok": true,
+      "detail": "pid 1433 vs 1433; names=big,bigz,ring,share,tiny"
+    },
+    {
+      "name": "bad bad-checksum.hsp -> 422 CHECKSUM_MISMATCH",
+      "ok": true,
+      "detail": "got 422 code=CHECKSUM_MISMATCH reason=CRC32 checksum mismatch: package is corrupted or tampered"
+    },
+    {
+      "name": "  state stable after bad-checksum.hsp",
+      "ok": true,
+      "detail": "pid 1433 vs 1433; names=big,bigz,ring,share,tiny"
+    },
+    {
+      "name": "bad bad-utf8.hsp -> 422 BAD_UTF8",
+      "ok": true,
+      "detail": "got 422 code=BAD_UTF8 reason=root #1 name is not valid UTF-8"
+    },
+    {
+      "name": "  state stable after bad-utf8.hsp",
+      "ok": true,
+      "detail": "pid 1433 vs 1433; names=big,bigz,ring,share,tiny"
+    },
+    {
+      "name": "bad bad-empty-root-name.hsp -> 422 EMPTY_ROOT_NAME",
+      "ok": true,
+      "detail": "got 422 code=EMPTY_ROOT_NAME reason=root #1 has an empty name"
+    },
+    {
+      "name": "  state stable after bad-empty-root-name.hsp",
+      "ok": true,
+      "detail": "pid 1433 vs 1433; names=big,bigz,ring,share,tiny"
+    },
+    {
+      "name": "bad bad-duplicate-root-name.hsp -> 422 DUPLICATE_ROOT_NAME",
+      "ok": true,
+      "detail": "got 422 code=DUPLICATE_ROOT_NAME reason=duplicate root name \"dup\""
+    },
+    {
+      "name": "  state stable after bad-duplicate-root-name.hsp",
+      "ok": true,
+      "detail": "pid 1433 vs 1433; names=big,bigz,ring,share,tiny"
+    },
+    {
+      "name": "bad bad-duplicate-id.hsp -> 422 DUPLICATE_ID",
+      "ok": true,
+      "detail": "got 422 code=DUPLICATE_ID reason=duplicate object id 1"
+    },
+    {
+      "name": "  state stable after bad-duplicate-id.hsp",
+      "ok": true,
+      "detail": "pid 1433 vs 1433; names=big,bigz,ring,share,tiny"
+    },
+    {
+      "name": "bad bad-dangling-edge.hsp -> 422 DANGLING_EDGE",
+      "ok": true,
+      "detail": "got 422 code=DANGLING_EDGE reason=edge #1 destination id 999 is not an object"
+    },
+    {
+      "name": "  state stable after bad-dangling-edge.hsp",
+      "ok": true,
+      "detail": "pid 1433 vs 1433; names=big,bigz,ring,share,tiny"
+    },
+    {
+      "name": "bad bad-dangling-root.hsp -> 422 DANGLING_ROOT",
+      "ok": true,
+      "detail": "got 422 code=DANGLING_ROOT reason=root \"r\" targets missing object id 777"
+    },
+    {
+      "name": "  state stable after bad-dangling-root.hsp",
+      "ok": true,
+      "detail": "pid 1433 vs 1433; names=big,bigz,ring,share,tiny"
+    },
+    {
+      "name": "bad bad-bad-flags.hsp -> 422 BAD_FLAGS",
+      "ok": true,
+      "detail": "got 422 code=BAD_FLAGS reason=unsupported header flags 0x2 / reserved 0"
+    },
+    {
+      "name": "  state stable after bad-bad-flags.hsp",
+      "ok": true,
+      "detail": "pid 1433 vs 1433; names=big,bigz,ring,share,tiny"
+    },
+    {
+      "name": "bad bad-oob-section.hsp -> 422 OUT_OF_BOUNDS",
+      "ok": true,
+      "detail": "got 422 code=OUT_OF_BOUNDS reason=section payload length 100 exceeds body size"
+    },
+    {
+      "name": "  state stable after bad-oob-section.hsp",
+      "ok": true,
+      "detail": "pid 1433 vs 1433; names=big,bigz,ring,share,tiny"
+    },
+    {
+      "name": "bad bad-varint.hsp -> 422 BAD_VARINT",
+      "ok": true,
+      "detail": "got 422 code=BAD_VARINT reason=uvarint exceeds unsigned 64-bit range"
+    },
+    {
+      "name": "  state stable after bad-varint.hsp",
+      "ok": true,
+      "detail": "pid 1433 vs 1433; names=big,bigz,ring,share,tiny"
+    },
+    {
+      "name": "bad bad-decompress-bomb.hsp -> 422 DECOMPRESSION_LIMIT",
+      "ok": true,
+      "detail": "got 422 code=DECOMPRESSION_LIMIT reason=declared uncompressed size 41943040 exceeds limit 33554432"
+    },
+    {
+      "name": "  state stable after bad-decompress-bomb.hsp",
+      "ok": true,
+      "detail": "pid 1433 vs 1433; names=big,bigz,ring,share,tiny"
+    },
+    {
+      "name": "bad bad-empty-file.hsp -> 422 EMPTY_BODY",
+      "ok": true,
+      "detail": "got 422 code=EMPTY_BODY reason=request body must be a non-empty HSPK package"
+    },
+    {
+      "name": "  state stable after bad-empty-file.hsp",
+      "ok": true,
+      "detail": "pid 1433 vs 1433; names=big,bigz,ring,share,tiny"
+    },
+    {
+      "name": "bad bad-garbage.hsp -> 422 BAD_MAGIC",
+      "ok": true,
+      "detail": "got 422 code=BAD_MAGIC reason=bad magic: expected HSPK-V1 package signature"
+    },
+    {
+      "name": "  state stable after bad-garbage.hsp",
+      "ok": true,
+      "detail": "pid 1433 vs 1433; names=big,bigz,ring,share,tiny"
+    },
+    {
+      "name": "GET /api/snapshots/big/objects/abc -> 422 BAD_PARAM",
+      "ok": true,
+      "detail": "got 422 BAD_PARAM"
+    },
+    {
+      "name": "GET /api/snapshots/big/objects/0 -> 422 BAD_PARAM",
+      "ok": true,
+      "detail": "got 422 BAD_PARAM"
+    },
+    {
+      "name": "GET /api/snapshots/big/objects/-7 -> 422 BAD_PARAM",
+      "ok": true,
+      "detail": "got 422 BAD_PARAM"
+    },
+    {
+      "name": "GET /api/snapshots/big/objects?format=xml -> 422 BAD_PARAM",
+      "ok": true,
+      "detail": "got 422 BAD_PARAM"
+    },
+    {
+      "name": "GET /api/snapshots/nope -> 404 SNAPSHOT_NOT_FOUND",
+      "ok": true,
+      "detail": "got 404 SNAPSHOT_NOT_FOUND"
+    },
+    {
+      "name": "GET /api/snapshots/big/objects/999999 -> 404 OBJECT_NOT_FOUND",
+      "ok": true,
+      "detail": "got 404 OBJECT_NOT_FOUND"
+    },
+    {
+      "name": "GET /api/snapshots/big/export?root=ghost -> 422 UNKNOWN_ROOT",
+      "ok": true,
+      "detail": "got 422 UNKNOWN_ROOT"
+    },
+    {
+      "name": "GET /api/snapshots/big/export?root= -> 422 EMPTY_ROOT_NAME",
+      "ok": true,
+      "detail": "got 422 EMPTY_ROOT_NAME"
+    },
+    {
+      "name": "GET /api/does-not-exist -> 404 NOT_FOUND",
+      "ok": true,
+      "detail": "got 404 NOT_FOUND"
+    },
+    {
+      "name": "PUT /api/snapshots/ without name -> 422 EMPTY_NAME",
+      "ok": true,
+      "detail": "422 EMPTY_NAME"
+    },
+    {
+      "name": "raw garbage upload -> 422 BAD_MAGIC",
+      "ok": true,
+      "detail": "422 BAD_MAGIC"
+    },
+    {
+      "name": "PID unchanged after garbage",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "path-style root export -> 200 HSPK",
+      "ok": true,
+      "detail": "status=200"
+    },
+    {
+      "name": "alive NDJSON has 101001 lines",
+      "ok": true,
+      "detail": "got 101001"
+    },
+    {
+      "name": "alive stream is sorted retained desc / id asc",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "top alive item is id 1 with suffix retained",
+      "ok": true,
+      "detail": "{\"id\":1,\"bytes\":39,\"alive\":true,\"retained_bytes\":4900065}"
+    },
+    {
+      "name": "format=json returns same count/order",
+      "ok": true,
+      "detail": "count=101001"
+    },
+    {
+      "name": "include_unreachable stream has 150000 lines",
+      "ok": true,
+      "detail": "got 150000"
+    },
+    {
+      "name": "all stream sorted",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "unreachable isolated ring sits at tail by id",
+      "ok": true,
+      "detail": "boundary={\"id\":101002,\"bytes\":7,\"alive\":false,\"retained_bytes\":0} tail={\"id\":150000,\"bytes\":22,\"alive\":false,\"retained_bytes\":0}"
+    },
+    {
+      "name": "A-cycle retained(id=1) = suffix sum 4900065",
+      "ok": true,
+      "detail": "got 4900065"
+    },
+    {
+      "name": "A-cycle retained(id=2) = suffix sum 4900026",
+      "ok": true,
+      "detail": "got 4900026"
+    },
+    {
+      "name": "A-cycle retained(id=3) = suffix sum 4899956",
+      "ok": true,
+      "detail": "got 4899956"
+    },
+    {
+      "name": "A-cycle retained(id=50000) = suffix sum 2450037",
+      "ok": true,
+      "detail": "got 2450037"
+    },
+    {
+      "name": "A-cycle retained(id=99999) = suffix sum 133",
+      "ok": true,
+      "detail": "got 133"
+    },
+    {
+      "name": "A-cycle retained(id=100000) = suffix sum 82",
+      "ok": true,
+      "detail": "got 82"
+    },
+    {
+      "name": "B-share retained(id=100003) = 48992",
+      "ok": true,
+      "detail": "got 48992"
+    },
+    {
+      "name": "B-share retained(id=100004) = 48914",
+      "ok": true,
+      "detail": "got 48914"
+    },
+    {
+      "name": "B-share retained(id=101001) = 73",
+      "ok": true,
+      "detail": "got 73"
+    },
+    {
+      "name": "B-share retained(id=100001) = 16",
+      "ok": true,
+      "detail": "got 16"
+    },
+    {
+      "name": "B-share retained(id=100002) = 47",
+      "ok": true,
+      "detail": "got 47"
+    },
+    {
+      "name": "isolated ring id=101002 unreachable retained 0",
+      "ok": true,
+      "detail": "{\"id\":101002,\"bytes\":7,\"alive\":false,\"retained_bytes\":0,\"roots\":[]}"
+    },
+    {
+      "name": "isolated ring id=120000 unreachable retained 0",
+      "ok": true,
+      "detail": "{\"id\":120000,\"bytes\":58,\"alive\":false,\"retained_bytes\":0,\"roots\":[]}"
+    },
+    {
+      "name": "isolated ring id=150000 unreachable retained 0",
+      "ok": true,
+      "detail": "{\"id\":150000,\"bytes\":22,\"alive\":false,\"retained_bytes\":0,\"roots\":[]}"
+    },
+    {
+      "name": "roots endpoint reachable counts",
+      "ok": true,
+      "detail": "{\"main-cycle\":100000,\"share-a\":1000,\"share-b\":1000}"
+    },
+    {
+      "name": "compressed big stream identical to uncompressed",
+      "ok": true,
+      "detail": "len 101001"
+    },
+    {
+      "name": "full export byte-identical to uploaded package",
+      "ok": true,
+      "detail": "export 1450567 vs shipped 1450567 sha 48dbf59f4216"
+    },
+    {
+      "name": "export content-disposition present",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "share-a subpackage <= 128 KiB",
+      "ok": true,
+      "detail": "10053 bytes"
+    },
+    {
+      "name": "share-a export byte-identical to shipped share-sub-1000.hsp",
+      "ok": true,
+      "detail": "10053 vs 10053"
+    },
+    {
+      "name": "share-a subpackage has exactly 1000 objects / 1 root",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "main-cycle subpackage has 100000 objects",
+      "ok": true,
+      "detail": "objects=100000"
+    },
+    {
+      "name": "empty server loads share-sub-1000",
+      "ok": true,
+      "detail": "{\"ok\":true,\"replaced\":false,\"name\":\"sub1000\",\"bytes\":10053,\"package_bytes\":10053,\"loaded_at\":\"2026-12-11T00:44:22.345Z\",\"objects\":1000,\"edges\":999,\"roots\":1,\"alive_objects\":1000,\"unreachable_objects\":"
+    },
+    {
+      "name": "sub1000 stream matches brute-force oracle (empty DB)",
+      "ok": true,
+      "detail": "1000 lines"
+    },
+    {
+      "name": "sub1000 every single query matches oracle",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "random 0 list matches brute oracle (N=25, alive=21)",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "random 1 list matches brute oracle (N=13, alive=5)",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "random 2 list matches brute oracle (N=8, alive=2)",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "random 3 list matches brute oracle (N=36, alive=21)",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "random 4 list matches brute oracle (N=20, alive=3)",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "random 5 list matches brute oracle (N=44, alive=42)",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "random 6 list matches brute oracle (N=44, alive=40)",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "random 7 list matches brute oracle (N=20, alive=2)",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "random 8 list matches brute oracle (N=13, alive=1)",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "random 9 list matches brute oracle (N=37, alive=35)",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "random 10 list matches brute oracle (N=8, alive=5)",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "random 11 list matches brute oracle (N=9, alive=8)",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "random 12 list matches brute oracle (N=17, alive=16)",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "random 13 list matches brute oracle (N=14, alive=7)",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "random 14 list matches brute oracle (N=6, alive=4)",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "random 15 list matches brute oracle (N=33, alive=1)",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "random 16 list matches brute oracle (N=26, alive=3)",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "random 17 list matches brute oracle (N=5, alive=2)",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "random 18 list matches brute oracle (N=17, alive=2)",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "random 19 list matches brute oracle (N=26, alive=12)",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "random 20 list matches brute oracle (N=4, alive=4)",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "random 21 list matches brute oracle (N=9, alive=7)",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "random 22 list matches brute oracle (N=35, alive=2)",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "random 23 list matches brute oracle (N=31, alive=26)",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "random 24 list matches brute oracle (N=60, alive=5)",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "random 25 list matches brute oracle (N=5, alive=5)",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "random 26 list matches brute oracle (N=10, alive=1)",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "random 27 list matches brute oracle (N=45, alive=25)",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "random 28 list matches brute oracle (N=4, alive=4)",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "random 29 list matches brute oracle (N=36, alive=30)",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "random 30 list matches brute oracle (N=28, alive=1)",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "random 31 list matches brute oracle (N=56, alive=1)",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "random 32 list matches brute oracle (N=45, alive=42)",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "random 33 list matches brute oracle (N=44, alive=6)",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "random 34 list matches brute oracle (N=3, alive=3)",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "random 35 list matches brute oracle (N=34, alive=14)",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "random 36 list matches brute oracle (N=42, alive=8)",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "random 37 list matches brute oracle (N=17, alive=16)",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "random 38 list matches brute oracle (N=54, alive=43)",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "random 39 list matches brute oracle (N=32, alive=22)",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "all randomized oracle cases pass",
+      "ok": true,
+      "detail": "0 failure(s)"
+    },
+    {
+      "name": "cleanup: deleted all 40 random snapshots from main",
+      "ok": true,
+      "detail": "deleted 40"
+    },
+    {
+      "name": "cleanup: deleted all 40 exported sub snapshots from empty",
+      "ok": true,
+      "detail": "deleted 40"
+    },
+    {
+      "name": "stress servers report RSS",
+      "ok": true,
+      "detail": "main=122348 empty=69220"
+    },
+    {
+      "name": "main volume directory <= 16 MiB",
+      "ok": true,
+      "detail": "2158236 bytes"
+    },
+    {
+      "name": "empty volume directory <= 16 MiB",
+      "ok": true,
+      "detail": "10053 bytes"
+    },
+    {
+      "name": "pause setup: old list captured",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "pause stream headers 200 + count header",
+      "ok": true,
+      "detail": "status=200 count=101001"
+    },
+    {
+      "name": "pause: received first chunk then hold reader",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "during pause: overwrite big -> 200",
+      "ok": true,
+      "detail": "{\"ok\":true,\"replaced\":true,\"name\":\"big\",\"bytes\":59,\"package_bytes\":59,\"loaded_at\":\"2026-12-11T00:44:27.019Z\",\"objects\":2,\"edges\":1,\"roots\":1,\"alive_objects\":2,\"unreachable_objects\":0,\"total_bytes\":300"
+    },
+    {
+      "name": "new query reads new state (2 objects)",
+      "ok": true,
+      "detail": "{\"ok\":true,\"name\":\"big\",\"bytes\":59,\"package_bytes\":59,\"loaded_at\":\"2026-12-11T00:44:27.019Z\",\"objects\":2,\"edges\":1,\"roots\":1,\"alive_objects\":2,\"unreachable_objects\":0,\"total_bytes\":300,\"alive_bytes\":300,\"volume\":{\"data_dir\":\"/tmp/solo-check.LsnYUwUw/data-main\",\"used_bytes\":707728,\"limit_bytes\":16777216,\"snapshot_count\":5}}"
+    },
+    {
+      "name": "new stream reads new state order [id1 retained300, id2 retained200]",
+      "ok": true,
+      "detail": "[{\"id\":1,\"bytes\":100,\"alive\":true,\"retained_bytes\":300},{\"id\":2,\"bytes\":200,\"alive\":true,\"retained_bytes\":200}]"
+    },
+    {
+      "name": "during pause: bad upload -> 422 BAD_MAGIC",
+      "ok": true,
+      "detail": "422 BAD_MAGIC"
+    },
+    {
+      "name": "after bad upload state is still v2",
+      "ok": true,
+      "detail": "objects=2"
+    },
+    {
+      "name": "during pause: delete big -> 200",
+      "ok": true,
+      "detail": "{\"ok\":true,\"name\":\"big\",\"deleted\":true,\"volume\":{\"data_dir\":\"/tmp/solo-check.LsnYUwUw/data-main\",\"used_bytes\":707669,\"limit_bytes\":16777216,\"snapshot_count\":4}}"
+    },
+    {
+      "name": "new query after delete -> 404",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "paused connection continues emitting the OLD 101001-line version",
+      "ok": true,
+      "detail": "got 101001 lines, bytes=6217689"
+    },
+    {
+      "name": "resumed old stream leads with old top id=1 retained=4900065",
+      "ok": true,
+      "detail": "{\"id\":1,\"bytes\":39,\"alive\":true,\"retained_bytes\":4900065}"
+    },
+    {
+      "name": "resumed old stream keeps old id=2 size/retained (not the v2 overwrite)",
+      "ok": true,
+      "detail": "{\"id\":2,\"bytes\":70,\"alive\":true,\"retained_bytes\":4900026}"
+    },
+    {
+      "name": "resumed old stream still has old merge node id=100003 retained=48992",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "re-upload big after pause/delete",
+      "ok": true,
+      "detail": "{\"ok\":true,\"replaced\":false,\"name\":\"big\",\"bytes\":1450567,\"package_bytes\":1450567,\"loaded_at\":\"2026-12-11T00:44:27.580Z\",\"objects\":150000,\"edges\":149999,\"roots\":"
+    },
+    {
+      "name": "upload keep-tiny marker",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "restarted server healthy with new pid",
+      "ok": true,
+      "detail": "pid=1462"
+    },
+    {
+      "name": "all snapshots survived restart (original volume)",
+      "ok": true,
+      "detail": "names=big,bigz,keep-tiny,ring,share,tiny want=big,bigz,keep-tiny,ring,share,tiny"
+    },
+    {
+      "name": "big export hash identical after restart",
+      "ok": true,
+      "detail": "48dbf59f4216 vs 48dbf59f4216"
+    },
+    {
+      "name": "big graph recomputed after restart (101001 alive)",
+      "ok": true,
+      "detail": "{\"ok\":true,\"name\":\"big\",\"bytes\":1450567,\"package_bytes\":1450567,\"loaded_at\":\"2026-12-11T00:44:28.598Z\",\"objects\":150000,\"edges\":149999,\"roots\":3,\"alive_objects\":101001,\"unreachable_objects\":48999,\"total_bytes\":7350073,\"alive_bytes\":4949120,\"volume\":{\"data_dir\":\"/tmp/solo-check.LsnYUwUw/data-main\",\"used_bytes\":2158291,\"limit_bytes\":16777216,\"snapshot_count\":6}}"
+    },
+    {
+      "name": "marker query after restart retained=4242",
+      "ok": true,
+      "detail": "{\"ok\":true,\"name\":\"keep-tiny\",\"object\":{\"id\":1,\"bytes\":4242,\"alive\":true,\"retained_bytes\":4242,\"roots\":[\"marker\"]}}"
+    },
+    {
+      "name": "tiny-cycle retained(1)=210 after restart",
+      "ok": true,
+      "detail": "{\"ok\":true,\"name\":\"tiny\",\"object\":{\"id\":1,\"bytes\":10,\"alive\":true,\"retained_bytes\":210,\"roots\":[\"root\"]}}"
+    },
+    {
+      "name": "post-restart big stream count",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "restarted stress server reports RSS",
+      "ok": true,
+      "detail": "VmRSS=120920 kB"
+    },
+    {
+      "name": "main volume still <= 16 MiB after restart",
+      "ok": true,
+      "detail": "2158291 bytes"
+    },
+    {
+      "name": "compose declares 96m memory limit",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "compose declares 16MiB volume quota env",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "compose maps port 8080",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "compose uses a named volume for /data",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "Dockerfile runs node src/server.js with no external deps",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "Dockerfile declares HEALTHCHECK",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "API doc documents 422/404 and stream semantics",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "FORMAT doc documents magic and CRC",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "resource server loads the 150k sample",
+      "ok": true,
+      "detail": "{\"ok\":true,\"replaced\":false,\"name\":\"big\",\"bytes\":1450567,\"package_bytes\":1450567,\"loaded_at\":\"2026-12-11T00:44:30.338Z\",\"objects\":150000,\"edges\":149999,\"roots\":3,\"alive_objects\":101001,\"unreachable_ob"
+    },
+    {
+      "name": "resource server alive stream 101001",
+      "ok": true,
+      "detail": "got 101001"
+    },
+    {
+      "name": "resource server all stream 150000",
+      "ok": true,
+      "detail": "got 150000"
+    },
+    {
+      "name": "resource server root exports succeed",
+      "ok": true,
+      "detail": "main=200/950534 share=200"
+    },
+    {
+      "name": "canonical 150k server anonymous resident <= 96 MiB after warm traffic",
+      "ok": true,
+      "detail": "{\"rss\":103556,\"hwm\":103556,\"anon\":53684,\"file\":49872}"
+    },
+    {
+      "name": "canonical 150k server total VmRSS stays in the host-proxy range (<= 128 MiB)",
+      "ok": true,
+      "detail": "VmRSS=103556 kB"
+    },
+    {
+      "name": "canonical resource volume <= 16 MiB",
+      "ok": true,
+      "detail": "1450567 bytes"
+    },
+    {
+      "name": "resource server restarted with big auto-loaded",
+      "ok": true,
+      "detail": "{\"ok\":true,\"service\":\"heap-snapshot\",\"format\":\"HSPK/1\",\"pid\":1486,\"node\":\"v22.23.4\",\"uptime_s\":0,\"snapshots\":1,\"volume\":{\"data_dir\":\"/tmp/solo-check.LsnYUwUw/data-resource\",\"used_bytes\":1450567,\"limit_bytes\":16777216,\"snapshot_count\":1},\"memory\":{\"rss_bytes\":93528064,\"heap_used_bytes\":9960040,\"heap_total_bytes\":18489344,\"external_bytes\":18919895,\"array_buffers_bytes\":15273586}}"
+    },
+    {
+      "name": "resource restart stream intact",
+      "ok": true,
+      "detail": "len=101001"
+    },
+    {
+      "name": "canonical 150k server anonymous resident <= 96 MiB after restart",
+      "ok": true,
+      "detail": "{\"rss\":95840,\"hwm\":95840,\"anon\":45740,\"file\":50100}"
+    },
+    {
+      "name": "canonical restart VmRSS host-proxy <= 128 MiB",
+      "ok": true,
+      "detail": "VmRSS=95840 kB"
+    }
+  ],
+  "metrics": {
+    "bigSampleBytes": 1450567,
+    "shareSubBytes": 10053,
+    "badCases": 17,
+    "randomCases": 40,
+    "randomOracleFailures": 0,
+    "rssMainKbAfterBig": 122348,
+    "rssEmptyKb": 69220,
+    "dataMainBytes": 2158236,
+    "dataEmptyBytes": 10053,
+    "rssMainBeforeRestartKb": 129480,
+    "rssMainAfterRestartKb": 120920,
+    "dataMainBytesAfter": 2158291,
+    "resourceMemWarm": {
+      "rss": 103556,
+      "hwm": 103556,
+      "anon": 53684,
+      "file": 49872
+    },
+    "resourceServerMemory": {
+      "rss_bytes": 105353216,
+      "heap_used_bytes": 11396816,
+      "heap_total_bytes": 25534464,
+      "external_bytes": 22475617,
+      "array_buffers_bytes": 18829308
+    },
+    "resourceDataBytes": 1450567,
+    "resourceMemRestart": {
+      "rss": 95840,
+      "hwm": 95840,
+      "anon": 45740,
+      "file": 50100
+    }
+  },
+  "groups": {
+    "0. Deliverables and tooling": {
+      "startedAt": 1796949857163
+    },
+    "1. Start isolated servers": {
+      "startedAt": 1796949857648
+    },
+    "2. Load shipped good samples": {
+      "startedAt": 1796949858162
+    },
+    "3. Bad package matrix -> 422 with reason, state untouched": {
+      "startedAt": 1796949858838
+    },
+    "4. Bad parameters and unknown resources": {
+      "startedAt": 1796949858948
+    },
+    "5. Big sample: streaming order and analytic retained values": {
+      "startedAt": 1796949859113
+    },
+    "6. Export fidelity and root subpackages": {
+      "startedAt": 1796949861889
+    },
+    "7. Randomized graphs vs independent brute-force oracle": {
+      "startedAt": 1796949863792
+    },
+    "8. Paused stream pins the old version across overwrite/bad/delete": {
+      "startedAt": 1796949865837
+    },
+    "9. Persistence across process restart": {
+      "startedAt": 1796949867307
+    },
+    "10. Compose / packaging artifacts": {
+      "startedAt": 1796949869725
+    },
+    "11. Resource budget: canonical single 150k server (96 MiB RSS / 16 MiB volume)": {
+      "startedAt": 1796949869743
+    },
+    "Cleanup": {
+      "startedAt": 1796949875055
+    }
+  },
+  "finishedAt": "2026-12-11T00:44:35.108Z",
+  "durationMs": 17947,
+  "checkTotal": 200,
+  "failures": 0,
+  "pass": true
+}

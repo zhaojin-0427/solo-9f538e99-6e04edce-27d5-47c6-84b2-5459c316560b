@@ -1,0 +1,109 @@
+{
+  "generatedAt": "2026-12-11T00:27:55.555Z",
+  "files": [
+    {
+      "file": "good/big-150k.hsp",
+      "bytes": 1450567
+    },
+    {
+      "file": "good/big-150k.zlib.hsp",
+      "bytes": 707432
+    },
+    {
+      "file": "good/share-sub-1000.hsp",
+      "bytes": 10053
+    },
+    {
+      "file": "good/tiny-cycle.hsp",
+      "bytes": 74
+    },
+    {
+      "file": "good/multi-share.hsp",
+      "bytes": 77
+    },
+    {
+      "file": "good/isolated-ring.hsp",
+      "bytes": 86
+    },
+    {
+      "file": "bad/bad-magic.hsp",
+      "bytes": 49
+    },
+    {
+      "file": "bad/bad-short-header.hsp",
+      "bytes": 10
+    },
+    {
+      "file": "bad/bad-truncated.hsp",
+      "bytes": 24
+    },
+    {
+      "file": "bad/bad-trailing.hsp",
+      "bytes": 53
+    },
+    {
+      "file": "bad/bad-checksum.hsp",
+      "bytes": 49
+    },
+    {
+      "file": "bad/bad-utf8.hsp",
+      "bytes": 45
+    },
+    {
+      "file": "bad/bad-empty-root-name.hsp",
+      "bytes": 43
+    },
+    {
+      "file": "bad/bad-duplicate-root-name.hsp",
+      "bytes": 55
+    },
+    {
+      "file": "bad/bad-duplicate-id.hsp",
+      "bytes": 46
+    },
+    {
+      "file": "bad/bad-dangling-edge.hsp",
+      "bytes": 47
+    },
+    {
+      "file": "bad/bad-dangling-root.hsp",
+      "bytes": 45
+    },
+    {
+      "file": "bad/bad-bad-flags.hsp",
+      "bytes": 44
+    },
+    {
+      "file": "bad/bad-oob-section.hsp",
+      "bytes": 34
+    },
+    {
+      "file": "bad/bad-varint.hsp",
+      "bytes": 52
+    },
+    {
+      "file": "bad/bad-decompress-bomb.hsp",
+      "bytes": 40806
+    },
+    {
+      "file": "bad/bad-empty-file.hsp",
+      "bytes": 0
+    },
+    {
+      "file": "bad/bad-garbage.hsp",
+      "bytes": 128
+    },
+    {
+      "file": "bad/manifest.json",
+      "bytes": 3378
+    }
+  ],
+  "budgets": {
+    "big_150k_max_4MiB": true,
+    "big_150k_bytes": 1450567,
+    "share_sub_1000_max_128KiB": true,
+    "share_sub_1000_bytes": 10053,
+    "share_sub_objects": 1000
+  },
+  "totalSamplesBytes": 2213197
+}
